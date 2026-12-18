@@ -15,13 +15,24 @@ The notebook uses [`deformer_m.pt`](https://huggingface.co/facebook/DeFormer/blo
 
 If Colab connects to a CPU, choose **Runtime → Change runtime type → T4 GPU**, save and run all again. GPU availability depends on your Colab quota.
 
-For your own audio, select **Upload** in step 2 and run that cell and the ones below it. Start with a short mono or stereo WAV, FLAC or MP3. Longer tracks take more time and memory. Previews play up to ten seconds. The ZIP contains full-length 32-bit floating-point WAVs at the input sample rate.
+## Use your own audio
+
+Choose a source in step 2 before **Run all**, or rerun step 2 and the following cells in an existing session.
+
+- **Link** lets Colab download directly from a file host. Copy the download button’s HTTPS link and paste it at the masked prompt. The link must return the audio file without a login or confirmation page. You can reuse it across runtimes until it expires.
+- **Upload** opens a file picker for a local recording.
+
+For example, upload a file you can share to [tmpfiles.org](https://tmpfiles.org/). Open the resulting page, right-click **Download** and choose **Copy Link Address**. Paste that link into Colab. Anyone with a working link can download the file, so use a short expiry for temporary transfers.
+
+Use a mono or stereo WAV, FLAC or MP3. Previews play up to ten seconds. The ZIP contains full-length 32-bit floating-point WAVs at the input sample rate.
 
 ## What to expect
 
 The sample has vocals, acoustic guitar, bass and drums. DeFormer also produces piano, electric guitar, wind, pitched percussion, keys, sitar, effects and strings. Stems for instruments absent from the mix can contain faint traces of other sounds.
 
-The notebook pins the source and checkpoint revisions. To fit smaller runtimes, it batches independent attention rows and decodes each stem separately after the model analyzes all 12 together. GPUs without native BF16 support use full precision.
+The notebook pins the source and checkpoint revisions. To fit smaller runtimes, it batches independent attention rows and decodes each stem separately after the model analyzes all 12 together. The T4 uses FP16 mixed precision. GPUs with native BF16 use Meta’s default precision.
+
+DeFormer processes four-second windows with 50% overlap. On a T4, tracks longer than 30 seconds trigger attention compilation. The first window takes longer while PyTorch prepares the GPU kernels. Step 3 reports audio seconds per second of separation time, including compilation and excluding setup, transfer and WAV export. A speed of 1× means a four-minute track takes four minutes to separate.
 
 ## Credits
 
