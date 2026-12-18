@@ -32,7 +32,11 @@ The sample has vocals, acoustic guitar, bass and drums. DeFormer also produces p
 
 The notebook pins the source and checkpoint revisions. To fit smaller runtimes, it batches independent attention rows and decodes each stem separately after the model analyzes all 12 together. The T4 uses FP16 mixed precision. GPUs with native BF16 use Meta’s default precision.
 
-DeFormer processes four-second windows with 50% overlap. On a T4, tracks longer than 30 seconds trigger attention compilation. The first window takes longer while PyTorch prepares the GPU kernels. Step 3 reports audio seconds per second of separation time, including compilation and excluding setup, transfer and WAV export. A speed of 1× means a four-minute track takes four minutes to separate.
+On a T4, step 1 prepares Triton kernels that combine query/key normalization with rotary embeddings and write LayerNorm results directly in FP16. The notebook keeps residuals in FP32 and uses PyTorch's built-in attention. If kernel setup fails, step 1 reports the error and uses the standard PyTorch operations.
+
+Step 3 reports audio seconds per second of separation time, excluding setup, transfer and WAV export. A speed of 1× means a four-minute track takes four minutes to separate. DeFormer processes four-second windows with 50% overlap, so each additional window advances the track by two seconds.
+
+In a Colab T4 test, a six-second clip made from the example took 32.7 seconds to separate across two windows (0.183×). At the measured 16.37 seconds per window, a long track would run at about 0.12× real time. The four-second example fits in one window and gives a higher speed reading.
 
 ## Credits
 
