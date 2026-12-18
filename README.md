@@ -39,6 +39,8 @@ Step 3 shows a progress bar for separation and estimates the remaining time afte
 
 In four warm runs on a Colab T4, a six-second clip made from the example took a median of 31.28 seconds across two windows (0.192×). At 15.64 seconds per window, a long track would run at about 0.128× real time. The four-second example fits in one window and gives a higher speed reading.
 
-## Credits
+## Credits and license
 
-Or Tal and Yossi Adi created [DeFormer](https://github.com/facebookresearch/DeFormer). The [upstream code](https://github.com/facebookresearch/DeFormer/blob/main/LICENSE) and [model weights](https://huggingface.co/facebook/DeFormer) are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+Or Tal and Yossi Adi created [DeFormer](https://github.com/facebookresearch/DeFormer).
+
+This notebook, the [upstream code](https://github.com/facebookresearch/DeFormer/blob/main/LICENSE), and the [model weights](https://huggingface.co/facebook/DeFormer) are licensed for **noncommercial use only** under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). When sharing, credit the creators and note any changes.
