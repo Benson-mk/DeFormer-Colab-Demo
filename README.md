@@ -11,7 +11,7 @@ The notebook uses [`deformer_m.pt`](https://huggingface.co/facebook/DeFormer/blo
 1. [Open the notebook in Google Colab](https://colab.research.google.com/github/Benson-mk/DeFormer-Colab-Demo/blob/main/DeFormer.ipynb) and choose **Runtime → Run all**. Confirm **Run anyway** if prompted.
 2. The notebook requests a T4 GPU, installs DeFormer, downloads the 610 MB checkpoint and separates a four-second [example mix](https://facebookresearch.github.io/DeFormer/). Step 1 displays the GPU name, checkpoint and parameter count.
 3. Listen to the vocal in step 4. Switch to `ac_guitar` and rerun that cell to hear the accompaniment.
-4. Tick **download** in step 5 and run it to save the ZIP before the runtime disconnects.
+4. Tick **download** in step 5, run the cell and click **Download ZIP**. Keep Colab connected until your browser finishes downloading. The link expires after 30 minutes. Rerun step 5 to get a new link.
 
 If Colab connects to a CPU, choose **Runtime → Change runtime type → T4 GPU**, save and run all again. GPU availability depends on your Colab quota.
 
