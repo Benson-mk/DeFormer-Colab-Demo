@@ -11,7 +11,7 @@ The notebook uses [`deformer_m.pt`](https://huggingface.co/facebook/DeFormer/blo
 1. [Open the notebook in Google Colab](https://colab.research.google.com/github/Benson-mk/DeFormer-Colab-Demo/blob/main/DeFormer.ipynb) and choose **Runtime → Run all**. Confirm **Run anyway** if prompted.
 2. The notebook requests a T4 GPU, installs DeFormer, downloads the 610 MB checkpoint and separates a four-second [example mix](https://facebookresearch.github.io/DeFormer/). Step 1 displays the GPU name, checkpoint and parameter count.
 3. Listen to the vocal in step 4. Switch to `ac_guitar` and rerun that cell to hear the accompaniment.
-4. Tick **download** in step 5, run the cell and click **Download ZIP**. Keep Colab connected until your browser finishes downloading. The link expires after 30 minutes. Rerun step 5 to get a new link.
+4. Click **Download ZIP** in step 5. The **download** option is on by default. Keep Colab connected until your browser finishes downloading. The link expires after 30 minutes. Rerun step 5 to get a new link.
 
 If Colab connects to a CPU, choose **Runtime → Change runtime type → T4 GPU**, save and run all again. GPU availability depends on your Colab quota.
 
@@ -19,6 +19,7 @@ If Colab connects to a CPU, choose **Runtime → Change runtime type → T4 GPU*
 
 Choose a source in step 2 before **Run all**, or rerun step 2 and the following cells in an existing session.
 
+- **YouTube** takes a public video link and downloads the best available mono or stereo audio stream, usually Opus or AAC. It skips tracks marked DRC or Stable volume to avoid loudness equalization. If YouTube blocks the request or only offers leveled audio, use **Upload** or **Link**.
 - **Link** lets Colab download directly from a file host. Copy the download button’s HTTPS link and paste it at the masked prompt. The link must return the audio file without a login or confirmation page. You can reuse it across runtimes until it expires.
 - **Upload** opens a file picker for a local recording.
 
@@ -34,7 +35,7 @@ The notebook pins the source and checkpoint revisions. To fit smaller runtimes, 
 
 On a T4, step 1 prepares Triton kernels for query/key normalization, rotary embeddings and FP16 LayerNorm output. It uses `torch.compile` for attention and the FP32 residual updates in the attention blocks. The MLP runs without compilation to preserve the sample values measured with Triton. Compilation adds startup time, especially on a fresh runtime. If compilation fails during setup, the notebook retries with Triton alone. If Triton setup also fails, it uses standard PyTorch operations.
 
-Step 3 reports audio seconds per second of separation time, excluding setup, transfer and WAV export. A speed of 1× means a four-minute track takes four minutes to separate. DeFormer processes four-second windows with 50% overlap, so each additional window advances the track by two seconds.
+Step 3 shows a progress bar for separation and estimates the remaining time after the first window. The final speed excludes setup, transfer and WAV export. A speed of 1× means a four-minute track takes four minutes to separate. DeFormer processes four-second windows with 50% overlap, so each additional window advances the track by two seconds.
 
 In four warm runs on a Colab T4, a six-second clip made from the example took a median of 31.28 seconds across two windows (0.192×). At 15.64 seconds per window, a long track would run at about 0.128× real time. The four-second example fits in one window and gives a higher speed reading.
 
