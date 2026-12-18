@@ -1,0 +1,7 @@
+# Local mixes and separation results
+*.flac
+*.wav
+*.mp3
+deformer-*/
+deformer-stems.zip
+.ipynb_checkpoints/
