@@ -32,11 +32,11 @@ The sample has vocals, acoustic guitar, bass and drums. DeFormer also produces p
 
 The notebook pins the source and checkpoint revisions. To fit smaller runtimes, it batches independent attention rows and decodes each stem separately after the model analyzes all 12 together. The T4 uses FP16 mixed precision. GPUs with native BF16 use Meta’s default precision.
 
-On a T4, step 1 prepares Triton kernels that combine query/key normalization with rotary embeddings and write LayerNorm results directly in FP16. The notebook keeps residuals in FP32 and uses PyTorch's built-in attention. If kernel setup fails, step 1 reports the error and uses the standard PyTorch operations.
+On a T4, step 1 prepares Triton kernels for query/key normalization, rotary embeddings and FP16 LayerNorm output. It uses `torch.compile` for attention and the FP32 residual updates in the attention blocks. The MLP runs without compilation to preserve the sample values measured with Triton. Compilation adds startup time, especially on a fresh runtime. If compilation fails during setup, the notebook retries with Triton alone. If Triton setup also fails, it uses standard PyTorch operations.
 
 Step 3 reports audio seconds per second of separation time, excluding setup, transfer and WAV export. A speed of 1× means a four-minute track takes four minutes to separate. DeFormer processes four-second windows with 50% overlap, so each additional window advances the track by two seconds.
 
-In a Colab T4 test, a six-second clip made from the example took 32.7 seconds to separate across two windows (0.183×). At the measured 16.37 seconds per window, a long track would run at about 0.12× real time. The four-second example fits in one window and gives a higher speed reading.
+In four warm runs on a Colab T4, a six-second clip made from the example took a median of 31.28 seconds across two windows (0.192×). At 15.64 seconds per window, a long track would run at about 0.128× real time. The four-second example fits in one window and gives a higher speed reading.
 
 ## Credits
 
